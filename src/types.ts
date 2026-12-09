@@ -33,3 +33,13 @@ export type Review = {
   comment: string; // 한줄평
   rating: number; // 별점
 };
+
+export type LoadStatus = "loading" | "success" | "error";
+
+export type ViewMode = "list" | "detail";
+
+export type ReviewInput = {
+  name: string;
+  rating: number;
+  comment: string;
+};
