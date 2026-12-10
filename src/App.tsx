@@ -91,7 +91,11 @@ function App() {
                   )}
                 </section>
               ) : selectedMovie ? (
-                <MoiveInfo movie={selectedMovie} setViewMode={setViewMode} />
+                <MoiveInfo
+                  movie={selectedMovie}
+                  setViewMode={setViewMode}
+                  setSelectedId={setSelectedId}
+                />
               ) : (
                 <p>영화를 찾을 수 없습니다.</p>
               )}
