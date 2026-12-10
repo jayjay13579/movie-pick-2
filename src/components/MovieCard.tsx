@@ -1,11 +1,16 @@
-import type { Movie } from "../types";
+import type { Movie, ViewMode } from "../types";
 
 type Props = {
   movie: Movie;
   setSelectedId: (selectedId: number | null) => void;
+  setViewMode: (ViewMode: ViewMode) => void;
 };
 
-export default function MovieCard({ movie, setSelectedId }: Props) {
+export default function MovieCard({
+  movie,
+  setSelectedId,
+  setViewMode,
+}: Props) {
   // useState : reviews 상태 (처음에 빈 배열 나중에 추가)
 
   // useEffect : review 추가(상태 변화)될때 파일에 작성
@@ -27,7 +32,13 @@ export default function MovieCard({ movie, setSelectedId }: Props) {
   };
 
   return (
-    <section onClick={() => setSelectedId(movie.id)} className="cursor-pointer">
+    <section
+      onClick={() => {
+        setSelectedId(movie.id);
+        setViewMode("detail");
+      }}
+      className="cursor-pointer"
+    >
       {/* 포스터, alt{} 문법 주의 */}
       <div>
         <img src={movie.poster} alt={`${movie.title} poster`} />

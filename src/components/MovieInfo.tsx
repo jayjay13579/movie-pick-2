@@ -1,18 +1,34 @@
 // 영화정보 카드 컴포넌트(Component)
-import type { Movie } from "../types";
+import type { Movie, ViewMode } from "../types";
 
 import CastList from "./CastList";
+import ReviewList from "./ReviewList";
 
 type Props = {
   movie: Movie;
+  setViewMode: (viewMode: ViewMode) => void;
+  setSelectedId: (selectedId: number | null) => void;
 };
 
-export default function MoiveInfo({ movie }: Props) {
+export default function MoiveInfo({
+  movie,
+  setViewMode,
+  setSelectedId,
+}: Props) {
   const avgRating =
     movie.reviews.reduce((total, review) => total + review.rating, 0) /
     movie.reviews.length;
   return (
     <section className="mx-5 my-3">
+      <button
+        className="cursor-pointer ml-4 mb-5 px-3 py-1 rounded-xl bg-gray-400 text-white text-sm"
+        onClick={() => {
+          setViewMode("list");
+          setSelectedId(null);
+        }}
+      >
+        🔙 목록으로
+      </button>
       {/* // 줄거리 제외 나머지 윗부분 섹션 */}
       <section className="ml-3">
         {/* // 영화정보를 하나의 article 카드로 */}
@@ -62,8 +78,8 @@ export default function MoiveInfo({ movie }: Props) {
       </section>
       {/* 출연진 */}
       <CastList movie={movie} />
-
       {/* 관객 리뷰 */}
+      <ReviewList movie={movie} />
     </section>
   );
 }

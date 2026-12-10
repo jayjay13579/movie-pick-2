@@ -4,7 +4,7 @@ import SearchBar from "./components/SearchBar";
 import GenreFilter from "./components/GenreFilter";
 import MoiveInfo from "./components/MovieInfo";
 
-import type { Movie, LoadStatus, Genre } from "./types";
+import type { Movie, LoadStatus, Genre, ViewMode } from "./types";
 import { useState, useEffect } from "react";
 
 function App() {
@@ -34,6 +34,8 @@ function App() {
   const [selectedId, setSelectedId] = useState<number | null>(null);
 
   const selectedMovie = movies.find((movie) => movie.id === selectedId);
+
+  const [viewMode, setViewMode] = useState<ViewMode>("list");
 
   // 검색과 장르 필터 ===========================================
   const [keyword, setKeyword] = useState("");
@@ -67,33 +69,36 @@ function App() {
           <div className="min-h-screen bg-[#FFF3E3] text-gray-600">
             <Header />
             <main className="mx-auto max-w-5xl p-6">
-              {/* 검색창 */}
-              <SearchBar keyword={keyword} setKeyword={setKeyword} />
-              {/* 장르검색 버튼 */}
-              <GenreFilter
-                genres={movies.map((m) => m.genre)}
-                setGenre={setGenre}
-                currentGenre={genre}
-              />
-              {/* MovieList로 MovieCard 목록 출력 */}
-              {visibleMovies.length === 0 ? (
-                <p className="mt-10 text-center">검색 결과가 없습니다.</p>
-              ) : (
-                <MovieList
-                  movies={visibleMovies}
+              {viewMode === "list" ? (
+                <section>
+                  {/* 검색창 */}
+                  <SearchBar keyword={keyword} setKeyword={setKeyword} />
+                  {/* 장르검색 버튼 */}
+                  <GenreFilter
+                    genres={movies.map((m) => m.genre)}
+                    setGenre={setGenre}
+                    currentGenre={genre}
+                  />
+                  {/* MovieList로 MovieCard 목록 출력 */}
+                  {visibleMovies.length === 0 ? (
+                    <p className="mt-10 text-center">검색 결과가 없습니다.</p>
+                  ) : (
+                    <MovieList
+                      movies={visibleMovies}
+                      setSelectedId={setSelectedId}
+                      setViewMode={setViewMode}
+                    />
+                  )}
+                </section>
+              ) : selectedMovie ? (
+                <MoiveInfo
+                  movie={selectedMovie}
+                  setViewMode={setViewMode}
                   setSelectedId={setSelectedId}
                 />
-              )}
-              {/* 영화 정보 */}
-              {selectedMovie ? (
-                <MoiveInfo movie={selectedMovie} />
               ) : (
                 <p>영화를 찾을 수 없습니다.</p>
               )}
-              {/* 추천 영화
-              <section id="recmd">
-                <RecommendedMovies rcmMovies={movies.slice(1, 4)} />
-              </section> */}
             </main>
             <footer className="border-t text-center border-gray-300 text-gray-400 text-xs pb-1.5 pt-0.5">
               copyrights leejihye
