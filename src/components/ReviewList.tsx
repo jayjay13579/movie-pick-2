@@ -1,10 +1,10 @@
-import type { Review } from "../types";
+import type { Movie } from "../types";
 
 type Props = {
-  reviews: Review[];
+  movie: Movie;
 };
 
-export default function ReviewList({ reviews }: Props) {
+export default function ReviewList({ movie }: Props) {
   return (
     <section className="flex-col mx-5 my-3">
       {/* 관객리뷰 제목 */}
@@ -13,7 +13,7 @@ export default function ReviewList({ reviews }: Props) {
       </div>
       {/* 리뷰 카드 3개 */}
       <div className="flex">
-        {reviews.map((review) => (
+        {movie.reviews.map((review) => (
           <article
             key={review.name}
             className="flex flex-col gap-0.5 flex-1 rounded-2xl bg-white text-gray-500 my-3 ml-3 p-4"

@@ -1,24 +1,29 @@
-import type { Movie } from "../types";
+import type { Movie, ViewMode } from "../types";
 
 import MovieCard from "./MovieCard";
 
 type Props = {
   movies: Movie[];
   setSelectedId: (selectedId: number | null) => void;
+  setViewMode: (viewMode: ViewMode) => void;
 };
 
-export default function MovieList({ movies, setSelectedId }: Props) {
+export default function MovieList({
+  movies,
+  setSelectedId,
+  setViewMode,
+}: Props) {
   return (
     <section
       className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 m-3
       "
     >
-      {movies.map((movie, i) => (
+      {movies.map((movie) => (
         <MovieCard
-          key={i}
-          index={i}
+          key={movie.id}
           movie={movie}
           setSelectedId={setSelectedId}
+          setViewMode={setViewMode}
         />
       ))}
     </section>
