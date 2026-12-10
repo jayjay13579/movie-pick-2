@@ -1,22 +1,17 @@
-// import CastList from "./components/CastList";
 import Header from "./components/Header";
-// import MoiveInfo from "./components/MovieInfo";
-import RecommendedMovies from "./components/RecommendedMovies";
+import MovieList from "./components/MovieList";
+import SearchBar from "./components/SearchBar";
+import GenreFilter from "./components/GenreFilter";
+import MoiveInfo from "./components/MovieInfo";
 
-// import CastList from "./components/CastList";
-// import ReviewList from "./components/ReviewList";
-
-// import RecommendedMovies from "./components/RecommendedMovies";
-// import ReviewList from "./components/ReviewList";
-// import Synopsis from "./components/Synopsis";
-
-import type { Movie, LoadStatus, ViewMode } from "./types";
+import type { Movie, LoadStatus, Genre } from "./types";
 import { useState, useEffect } from "react";
 
 function App() {
   const [movies, setMovies] = useState<Movie[]>([]);
   const [status, setStatus] = useState<LoadStatus>("loading");
 
+  // 페이지 로딩 =============================================
   async function load() {
     setStatus("loading");
     try {
@@ -34,6 +29,28 @@ function App() {
     load();
   }, []);
 
+  // 상세화면 전환 ================================================
+
+  const [selectedId, setSelectedId] = useState<number | null>(null);
+
+  const selectedMovie = movies.find((movie) => movie.id === selectedId);
+
+  // 검색과 장르 필터 ===========================================
+  const [keyword, setKeyword] = useState("");
+
+  const [genre, setGenre] = useState<Genre | "전체">("전체");
+
+  const visibleMovies = movies.filter((movie) => {
+    if (genre === "전체") {
+      return movie.title.toUpperCase().includes(keyword.trim().toUpperCase());
+    }
+    return (
+      movie.title.toUpperCase().includes(keyword.trim().toUpperCase()) &&
+      movie.genre.toUpperCase() === genre.toUpperCase()
+    );
+  });
+
+  // 화면 =========================================================
   return (
     <>
       {status === "loading" && <p>불러오는 중...</p>}
@@ -50,16 +67,33 @@ function App() {
           <div className="min-h-screen bg-[#FFF3E3] text-gray-600">
             <Header />
             <main className="mx-auto max-w-5xl p-6">
+              {/* 검색창 */}
+              <SearchBar keyword={keyword} setKeyword={setKeyword} />
+              {/* 장르검색 버튼 */}
+              <GenreFilter
+                genres={movies.map((m) => m.genre)}
+                setGenre={setGenre}
+                currentGenre={genre}
+              />
+              {/* MovieList로 MovieCard 목록 출력 */}
+              {visibleMovies.length === 0 ? (
+                <p className="mt-10 text-center">검색 결과가 없습니다.</p>
+              ) : (
+                <MovieList
+                  movies={visibleMovies}
+                  setSelectedId={setSelectedId}
+                />
+              )}
               {/* 영화 정보 */}
-              <section id="info">{/* <MoiveInfo /> */}</section>
-              {/* 캐스트 */}
-              <section id="cast">{/* <CastList /> */}</section>
-              {/* 관객리뷰 */}
-              <section id="review">{/* <ReviewList /> */}</section>
-              {/* 추천 영화 */}
+              {selectedMovie ? (
+                <MoiveInfo movie={selectedMovie} />
+              ) : (
+                <p>영화를 찾을 수 없습니다.</p>
+              )}
+              {/* 추천 영화
               <section id="recmd">
                 <RecommendedMovies rcmMovies={movies.slice(1, 4)} />
-              </section>
+              </section> */}
             </main>
             <footer className="border-t text-center border-gray-300 text-gray-400 text-xs pb-1.5 pt-0.5">
               copyrights leejihye

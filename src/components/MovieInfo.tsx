@@ -1,29 +1,31 @@
 // 영화정보 카드 컴포넌트(Component)
-
 import type { Movie } from "../types";
 
-import type { Review } from "../types";
+import CastList from "./CastList";
 
 type Props = {
   movie: Movie;
-  reviews: Review[];
 };
 
-export default function MoiveInfo({ movie, reviews }: Props) {
+export default function MoiveInfo({ movie }: Props) {
   const avgRating =
-    reviews.reduce((total, review) => total + review.rating, 0) /
-    reviews.length;
+    movie.reviews.reduce((total, review) => total + review.rating, 0) /
+    movie.reviews.length;
   return (
     <section className="mx-5 my-3">
       {/* // 줄거리 제외 나머지 윗부분 섹션 */}
       <section className="ml-3">
         {/* // 영화정보를 하나의 article 카드로 */}
-        <article className="flex">
+        <article className="flex flex-col sm:flex-row gap-5">
           {/* (왼) 포스터 // (오) [관람 등급 + 상영 상태] ++ [영화 제목] ++ [[연도, 장르, 러닝타임] + [감독] + [리뷰별점]]  */}
           {/* (왼쪽 섹선) 포스터 */}
-          <section className="w-60"></section>
+          <img
+            src={movie.poster}
+            alt={`${movie.title} poster`}
+            className="w-60 h-auto"
+          />
           {/* 오른쪽 섹션 */}
-          <section className="flex flex-col ml-5 gap-2.5">
+          <section className="flex flex-col ml-5 gap-2.5 w-auto">
             {/* 관람등급, 상영 상태 div */}
             <div className="flex gap-3">
               {/* 관람등급 */}
@@ -39,14 +41,17 @@ export default function MoiveInfo({ movie, reviews }: Props) {
             <div className="font-bold text-xl">{movie.title}</div>
             {/* 연도, 장르, 러닝타임*/}
             <div className="text-sm">
-              {movie.year} · {movie.genre} · {movie.time}분
+              {movie.year} · {movie.genre} · {Math.floor(movie.time / 60)}시간{" "}
+              {movie.time % 60}분
             </div>
             {/* 감독 */}
             <div className="text-sm">감독 {movie.director}</div>
             {/* 별점 */}
             <div>
               <span className="text-md font-bold">{`⭐${avgRating.toFixed(1)} `}</span>
-              <span className="text-xs">/ 5 (리뷰 개)</span>
+              <span className="text-xs">
+                / 5 (리뷰 {movie.reviews.length}개)
+              </span>
             </div>
           </section>
         </article>
@@ -55,6 +60,10 @@ export default function MoiveInfo({ movie, reviews }: Props) {
         <h2 className="font-bold">줄거리</h2>
         <p className="text-sm">{movie.plot}</p>
       </section>
+      {/* 출연진 */}
+      <CastList movie={movie} />
+
+      {/* 관객 리뷰 */}
     </section>
   );
 }
