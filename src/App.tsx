@@ -3,8 +3,10 @@ import MovieList from "./components/MovieList";
 import SearchBar from "./components/SearchBar";
 import GenreFilter from "./components/GenreFilter";
 import MoiveInfo from "./components/MovieInfo";
+import ReviewForm from "./components/ReviewForm";
 
-import type { Movie, LoadStatus, Genre, ViewMode } from "./types";
+import type { Movie, LoadStatus, Genre, ViewMode, ReviewInput } from "./types";
+
 import { useState, useEffect } from "react";
 
 function App() {
@@ -52,7 +54,52 @@ function App() {
     );
   });
 
+  // 좋아요/찜 기능 ===========================================
+  const [favoriteIds, setFavoriteIds] = useState<number[]>(() => {
+    // 로컬 스토리지에서  JSON 데이터 문자열 로딩
+    const savedFavoriteIds = localStorage.getItem("movie-pick-favorites"); // 아래 setItem에서 설정한 값
+    // 저장된 데이터가 있다면 그 json을 자바스크립트로 가져옴, 없다면 빈 배열[]
+    return savedFavoriteIds ? JSON.parse(savedFavoriteIds) : [];
+  });
+
+  // 찜화면 전환
+  const [favMode, setFavMode] = useState(false);
+
+  // local 저장 useEffect ======================================
+
+  useEffect(() => {
+    try {
+      localStorage.setItem("movie-pick-favorites", JSON.stringify(favoriteIds));
+      console.log("저장 완료");
+    } catch (error) {
+      console.warn("저장 실패", error);
+    }
+  }, [favoriteIds]);
+
+  // 리뷰작성 =====================================================
+  const [review, setReview] = useState<ReviewInput>({
+    name: "",
+    rating: 1,
+    comment: "",
+  });
+
+  // 리뷰 추가 =====================================================
+
+  function addReview(movieId: number, review: ReviewInput) {
+    setMovies((prev) =>
+      prev.map((movie) => {
+        return movie.id === movieId
+          ? {
+              ...movie,
+              reviews: [...movie.reviews, review],
+            }
+          : movie;
+      }),
+    );
+  }
+
   // 화면 =========================================================
+
   return (
     <>
       {status === "loading" && <p>불러오는 중...</p>}
@@ -67,7 +114,12 @@ function App() {
       {status === "success" && (
         <>
           <div className="min-h-screen bg-[#FFF3E3] text-gray-600">
-            <Header />
+            <Header
+              favoriteIds={favoriteIds}
+              setViewMode={setViewMode}
+              setFavMode={setFavMode}
+              movies={movies}
+            />
             <main className="mx-auto max-w-5xl p-6">
               {viewMode === "list" ? (
                 <section>
@@ -84,18 +136,36 @@ function App() {
                     <p className="mt-10 text-center">검색 결과가 없습니다.</p>
                   ) : (
                     <MovieList
-                      movies={visibleMovies}
+                      movies={
+                        favMode === true
+                          ? movies.filter((movie) =>
+                              favoriteIds.includes(movie.id),
+                            )
+                          : visibleMovies
+                      }
                       setSelectedId={setSelectedId}
                       setViewMode={setViewMode}
+                      setFavoriteIds={setFavoriteIds}
+                      favoriteIds={favoriteIds}
                     />
                   )}
                 </section>
               ) : selectedMovie ? (
-                <MoiveInfo
-                  movie={selectedMovie}
-                  setViewMode={setViewMode}
-                  setSelectedId={setSelectedId}
-                />
+                <>
+                  <MoiveInfo
+                    movie={selectedMovie}
+                    setViewMode={setViewMode}
+                    setSelectedId={setSelectedId}
+                    setFavoriteIds={setFavoriteIds}
+                    favoriteIds={favoriteIds}
+                  />
+                  <ReviewForm
+                    movie={selectedMovie}
+                    review={review}
+                    setReview={setReview}
+                    addReview={addReview}
+                  />
+                </>
               ) : (
                 <p>영화를 찾을 수 없습니다.</p>
               )}

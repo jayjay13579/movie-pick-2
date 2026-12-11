@@ -10,7 +10,7 @@ type Props = {
 
 export default function CastList({ movie }: Props) {
   return (
-    <section className="flex-col mx-5 my-3">
+    <section className="flex-col my-3 mx-8">
       <div className="mt-5 px-4">
         <h2 className="font-bold">출연진</h2>
       </div>

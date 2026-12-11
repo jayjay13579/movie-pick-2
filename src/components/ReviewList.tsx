@@ -6,7 +6,7 @@ type Props = {
 
 export default function ReviewList({ movie }: Props) {
   return (
-    <section className="flex-col mx-5 my-3">
+    <section className="flex-col my-3 mx-8">
       {/* 관객리뷰 제목 */}
       <div className="mt-5 px-4">
         <h2 className="font-bold">관객리뷰</h2>

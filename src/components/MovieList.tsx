@@ -6,12 +6,16 @@ type Props = {
   movies: Movie[];
   setSelectedId: (selectedId: number | null) => void;
   setViewMode: (viewMode: ViewMode) => void;
+  setFavoriteIds: (favoriteIds: number[]) => void;
+  favoriteIds: number[];
 };
 
 export default function MovieList({
   movies,
   setSelectedId,
   setViewMode,
+  setFavoriteIds,
+  favoriteIds,
 }: Props) {
   return (
     <section
@@ -24,6 +28,8 @@ export default function MovieList({
           movie={movie}
           setSelectedId={setSelectedId}
           setViewMode={setViewMode}
+          setFavoriteIds={setFavoriteIds}
+          favoriteIds={favoriteIds}
         />
       ))}
     </section>
