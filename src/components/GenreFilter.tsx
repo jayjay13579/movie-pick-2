@@ -8,7 +8,7 @@ type Props = {
 
 export default function GenreFilter({ genres, currentGenre, setGenre }: Props) {
   return (
-    <section className="flex gap-2 text-white">
+    <section className="flex gap-2 text-white ml-8 mb-10">
       <button
         className={
           "전체" === currentGenre

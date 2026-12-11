@@ -47,11 +47,11 @@ export default function MovieCard({
         <img src={movie.poster} alt={`${movie.title} poster`} />
       </div>
       {/* 제목 */}
-      <h2 className="font-bold">{movie.title}</h2>
+      <h2 className="font-bold mt-2 text-center">{movie.title}</h2>
       {/* 장르 */}
-      <div>{movie.genre}</div>
+      <div className="text-center">{movie.genre}</div>
       {/* 평균 별점 */}
-      <div className="flex space-x-3">
+      <div className="flex space-x-3 justify-center">
         <div className="text-md font-bold">{avgRating(movie)}</div>
         {/* 찜하기 */}
         <button
