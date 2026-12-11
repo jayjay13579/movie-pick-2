@@ -91,7 +91,7 @@ function App() {
         return movie.id === movieId
           ? {
               ...movie,
-              reviews: [...movie.reviews, review],
+              reviews: [...movie.reviews, { ...review, isNew: true }],
             }
           : movie;
       }),

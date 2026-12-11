@@ -16,7 +16,8 @@ export default function ReviewList({ movie }: Props) {
         {movie.reviews.map((review) => (
           <article
             key={review.name}
-            className="flex flex-col gap-0.5 flex-1 rounded-2xl bg-white text-gray-500 my-3 ml-3 p-4"
+            className={`flex flex-col gap-0.5 flex-1 rounded-2xl bg-white text-gray-500 my-3 ml-3 p-4
+    ${review.isNew ? "border-2 border-[#f8b0b0]" : ""}`}
           >
             <div className="text-xs pb-1">
               {"★".repeat(review.rating)}

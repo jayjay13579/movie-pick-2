@@ -20,6 +20,7 @@ export type Review = {
   name: string; // 닉네임
   comment: string; // 한줄평
   rating: number; // 별점
+  isNew?: boolean;
 };
 
 export type Movie = {
